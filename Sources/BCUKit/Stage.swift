@@ -31,6 +31,7 @@ import SwiftUI
             p.contentView = v; for i in [under, glass] { i.autoresizingMask = [.width, .height]; v.addSubview(i); i.frame = v.bounds }; panel = p
         }
         if want != area { area = want; panel?.setFrame(CGRect(x: want.minX, y: tall - want.maxY, width: want.width, height: want.height), display: false); uncover(); place = nil; spot = nil; scene.rings = [] }
+        if NSApp?.isHidden == true { NSApp.unhideWithoutActivation() }      // the helper is started hidden, and macOS shows no window of a hidden app
         if panel?.isVisible != true { panel?.orderFrontRegardless() }
         below = MacApps.unseen ? nil : Stage.under(window); asked = now()
         if link == nil { link = panel?.displayLink(target: self, selector: #selector(tick)); link?.preferredFrameRateRange = .init(minimum: 60, maximum: 120, preferred: 120); link?.add(to: .main, forMode: .common) }
