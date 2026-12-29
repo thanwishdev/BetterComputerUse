@@ -1,0 +1,21 @@
+# built
+.build/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.playwright-mcp/
+# test results, old builds and personal logs stay on this Mac
+night/
+reports/ผลดิบ/
+Tests/race/work/
+Tests/race/answers/
+Tests/race/*.jsonl
+Tests/race/*.log
+Tests/race/runs.txt
+Tests/race/closew
+# never
+.env*
+*.pem
+*.p12
+*.app/

@@ -1,0 +1,28 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>หน้าสมัยใหม่</title>
+<style>body{font:15px system-ui;margin:20px;color:#222}section{margin:0 0 18px;padding:12px;border:1px solid #ccc;border-radius:8px}.dd{position:relative;width:220px}.dd>div[role=combobox]{border:1px solid #888;padding:6px}.list{position:absolute;z-index:5;background:#fff;border:1px solid #888;width:220px;animation:o .15s}@keyframes o{from{opacity:0}}.list div{padding:6px}.menu:hover .sub{display:block}.sub{display:none;position:absolute;background:#eee;padding:8px}.menu{display:inline-block;position:relative;padding:6px;background:#ddd}.card,.box{display:inline-block;padding:14px;margin:4px;background:#cde}.box{min-width:140px;min-height:40px;background:#eee}#feed{height:200px;overflow:auto;border:1px solid #999}#feed p{margin:0;padding:14px;border-bottom:1px solid #ddd}[contenteditable]{border:1px solid #888;padding:8px}</style>
+<h1>หน้าสมัยใหม่</h1><pre id="log"></pre>
+<section><div class="dd"><div role="combobox" tabindex="0" aria-expanded="false" id="cb">เลือกสี</div></div></section>
+<section><div class="menu">บัญชี<div class="sub"><button onclick="L('logout')">ออกจากระบบ</button></div></div></section>
+<section><span class="card" draggable="true" id="c1">งานหนึ่ง</span><span class="box" id="b1">เสร็จ</span></section>
+<section><span class="card" id="p1" style="touch-action:none">ลากด้วยตัวชี้</span><span class="box" id="b2">ปลายทาง</span></section>
+<section><label>ระดับเสียง <input type="range" id="vol" min="0" max="100" value="20"></label> <label>วันเกิด <input type="date" id="bd"></label></section>
+<section><label>อีเมล <input id="mail"></label> <button id="go" disabled onclick="L('sent '+mail.value)">ส่งเมล</button></section>
+<section><div contenteditable id="note" aria-label="บันทึก">ข้อความเดิม</div></section>
+<section><x-switch></x-switch></section>
+<section><label for="hid" style="background:#cde;padding:6px">ยอมรับเงื่อนไข</label><input type="checkbox" id="hid" style="position:absolute;opacity:0;width:0;height:0" onchange="L('agree '+hid.checked)"></section>
+<section><button oncontextmenu="event.preventDefault();ctx.hidden=false;L('ctx')">ไฟล์ A</button><span id="ctx" hidden><button onclick="L('copied');ctx.hidden=true">ทำสำเนา</button></span></section>
+<section><div id="feed"></div></section>
+<script>
+function L(s){log.textContent+=s+'\n'}
+cb.onpointerdown=e=>{e.preventDefault();if(document.querySelector('.list'))return;const l=document.createElement('div');l.className='list';l.setAttribute('role','listbox');for(const t of['แดง','เขียว','น้ำเงิน']){const o=document.createElement('div');o.setAttribute('role','option');o.textContent=t;o.onpointerup=()=>{cb.textContent=t;l.remove();L('color '+t)};l.append(o)}cb.parentNode.append(l)};
+document.addEventListener('pointerdown',e=>{const l=document.querySelector('.list');if(l&&!l.contains(e.target)&&e.target!==cb)l.remove()});
+c1.ondragstart=e=>e.dataTransfer.setData('text','c1');b1.ondragover=e=>e.preventDefault();b1.ondrop=e=>{e.preventDefault();L('dropped '+e.dataTransfer.getData('text'))};
+let d=null;p1.onpointerdown=e=>{d=[e.clientX,e.clientY,0];p1.setPointerCapture(e.pointerId)};p1.onpointermove=e=>{if(d){d[2]++;p1.style.transform=`translate(${e.clientX-d[0]}px,${e.clientY-d[1]}px)`}};p1.onpointerup=e=>{const r=b2.getBoundingClientRect();if(d&&d[2]>2&&e.clientX>r.left&&e.clientX<r.right)L('moved');d=null;p1.style.transform=''};
+vol.oninput=()=>{};vol.onchange=()=>L('vol '+vol.value);bd.onchange=()=>L('date '+bd.value);
+// like React: the value is only believed when an input event comes and the setter was not bypassed
+let known='';mail.addEventListener('input',()=>{known=mail.value;go.disabled=!/@/.test(known)});
+note.addEventListener('input',()=>L('note '+note.innerText.trim()));
+customElements.define('x-switch',class extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open'});r.innerHTML='<button role="switch" aria-checked="false">โหมดกลางคืน</button>';r.firstChild.onclick=e=>{L('night');e.target.setAttribute('aria-checked','true')}}});
+let n=0,busy=false;function more(){for(let i=0;i<10&&n<50;i++){n++;const p=document.createElement('p');p.innerHTML=n==37?'โพสต์ของสมศรี <button>ถูกใจ</button>':'โพสต์ '+n;const b=p.querySelector('button');if(b)b.onclick=()=>L('liked');feed.append(p)}}more();
+feed.onscroll=()=>{if(!busy&&feed.scrollTop+feed.clientHeight>feed.scrollHeight-20){busy=true;setTimeout(()=>{more();busy=false},350)}};
+</script></html>

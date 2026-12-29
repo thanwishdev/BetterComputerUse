@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>labels</title>
+<label><span>เดือน</span> <select id="m"><option>มกราคม</option><option>พฤษภาคม</option></select></label>
+<label><span>Temperature</span> <input id="n" type="number"> °C</label>
+<label><span>ห้อง</span> <select id="z" disabled><option>ก</option><option>ข</option></select></label>
+<p><input id="a"><input id="b"></p><a href="labels.html?2">หน้าถัดไป</a><pre id="log"></pre>
+<script>const say=()=>log.textContent=`month ${m.value} temp ${n.value} a ${a.value} b ${b.value}`;addEventListener('input',say);say();
+addEventListener('click',()=>navigator.sendBeacon('/slow-never-answers','x'),true)</script>

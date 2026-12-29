@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>covered</title>
+<style>header{position:relative;padding:20px;background:#eee}header::after{content:"";position:absolute;inset:0 0 0 50%;background:#fc06}header.b{margin-top:10px}header.b::after{display:none}.w{width:120px;background:#fafafa;margin:10px}.c{position:relative;display:inline-block}.c input{opacity:0;position:absolute;inset:0;margin:0}</style>
+<header><button onclick="say('left')">Left</button><button style="float:right" onclick="say('refresh')">Refresh</button></header>
+<p class="w">some words <a href="#" onclick="say('link');return false">long link text</a></p>
+<span class="c"><input type="checkbox" aria-label="Agree" onclick="say('agree')">&#9744; agree here</span>
+<label><input type="checkbox" style="position:absolute;width:1px;height:1px;clip-path:inset(50%)" onclick="say('news')"> News</label>
+<button onclick="say('icon')"><span style="pointer-events:none">Icon</span></button>
+<pre id="log"></pre><script>const say=x=>log.textContent+=x+' '</script>
